@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Ki Awaaz — आपकी आवाज़, आपका हक़</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060608;
+      --bg2: #0e0e12;
+      --bg3: #16161c;
+      --accent: #f5a623;
+      --accent2: #7c6ff7;
+      --green: #4ade80;
+      --text: #f0ede8;
+      --text2: #888;
+      --text3: #444;
+      --border: rgba(255,255,255,0.07);
+      --radius: 18px;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+    /* PAGE TRANSITION */
+    .page-transition {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+    .page-transition.active {
+      animation: curtainUp 0.5s cubic-bezier(0.77,0,0.18,1) forwards;
+    }
+    @keyframes curtainUp {
+      0% { transform: scaleY(0); transform-origin: bottom; }
+      50% { transform: scaleY(1); transform-origin: bottom; }
+      51% { transform: scaleY(1); transform-origin: top; }
+      100% { transform: scaleY(0); transform-origin: top; }
+    }
+
+    /* CURSOR GLOW */
+    .cursor-glow {
+      position: fixed; width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: left 0.1s, top 0.1s;
+    }
+
+    /* NOISE */
+    .noise {
+      position: fixed; inset: 0; z-index: 1000; pointer-events: none; opacity: 0.3;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(6,6,8,0.8);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 32px; height: 32px; background: var(--accent);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900; color: #000; font-family: 'Space Mono', monospace;
+      animation: logoPulse 3s ease infinite;
+    }
+    @keyframes logoPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(245,166,35,0); }
+    }
+    .logo-text { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; color: var(--text); }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      color: var(--text2); font-size: 14px; text-decoration: none;
+      padding: 8px 16px; border-radius: 100px; transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover { color: var(--text); border-color: var(--border); background: var(--bg2); }
+    .nav-cta {
+      background: var(--accent); color: #000; font-weight: 700;
+      padding: 8px 20px; border-radius: 100px; font-size: 14px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.35); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 100px 48px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); opacity: 0.15;
+    }
+    .orb1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; animation: orbFloat 8s ease-in-out infinite; }
+    .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -100px; animation: orbFloat 10s ease-in-out infinite reverse; }
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.1); }
+    }
+    .hero-grid-lines {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-family: 'Space Mono', monospace;
+      color: var(--accent); background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.25);
+      padding: 8px 16px; border-radius: 100px; margin-bottom: 24px;
+      animation: fadeUp 0.5s ease both;
+    }
+    .live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-title {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: clamp(44px, 5.5vw, 72px);
+      line-height: 1.12; margin-bottom: 20px;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .hero-title .accent { color: var(--accent); }
+    .hero-title .outline {
+      -webkit-text-stroke: 2px var(--accent);
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px; color: var(--text2); line-height: 1.8;
+      max-width: 500px; margin-bottom: 36px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--text); }
+    .hero-btns { display: flex; gap: 14px; animation: fadeUp 0.5s 0.3s ease both; margin-bottom: 48px; }
+    .btn-primary {
+      background: var(--accent); color: #000; border: none;
+      padding: 15px 30px; border-radius: 100px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 40px rgba(245,166,35,0.4); }
+    .btn-ghost {
+      background: transparent; color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); padding: 15px 30px;
+      border-radius: 100px; font-size: 15px; transition: all 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: var(--bg2); }
+    .hero-stats { display: flex; gap: 32px; animation: fadeUp 0.5s 0.4s ease both; }
+    .stat-num { font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700; color: var(--accent); display: block; }
+    .stat-label { font-size: 12px; color: var(--text3); }
+
+    /* 3D PHONE */
+    .hero-visual { perspective: 1200px; display: flex; justify-content: center; animation: fadeUp 0.5s 0.2s ease both; }
+    .phone-3d {
+      width: 260px;
+      background: linear-gradient(145deg, #1c1c24, #0e0e14);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 36px;
+      padding: 20px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: phone3d 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    @keyframes phone3d {
+      0%,100% { transform: rotateY(-8deg) rotateX(4deg); }
+      50% { transform: rotateY(8deg) rotateX(-4deg); }
+    }
+    .phone-notch { width: 80px; height: 6px; background: var(--bg); border-radius: 3px; margin: 0 auto 16px; }
+    .phone-chat { display: flex; flex-direction: column; gap: 10px; }
+    .pchat { font-size: 11px; line-height: 1.5; padding: 10px 12px; border-radius: 12px; }
+    .pchat.u { background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.2); border-bottom-right-radius: 3px; }
+    .pchat.a { background: var(--bg3); border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+    .pchat.a strong { color: var(--accent); }
+    .typing-dots { display: flex; gap: 4px; padding: 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; border-bottom-left-radius: 3px; width: fit-content; }
+    .typing-dots span { width: 5px; height: 5px; background: var(--text3); border-radius: 50%; animation: tdot 1.2s infinite; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes tdot { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-5px)} }
+
+    /* SECTION BASE */
+    .section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+    .section-full { padding: 100px 48px; }
+    .label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+    h2.sec-title { font-family: 'Tiro Devanagari Hindi', serif; font-size: clamp(32px, 4vw, 52px); line-height: 1.2; margin-bottom: 48px; }
+
+    /* FEATURES GRID */
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .feat-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px;
+      text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative; overflow: hidden;
+      cursor: pointer;
+    }
+    .feat-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(245,166,35,0.08), transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-card:hover {
+      border-color: rgba(245,166,35,0.3);
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .feat-icon { font-size: 36px; }
+    .feat-card h3 { font-size: 20px; font-weight: 600; }
+    .feat-card p { font-size: 14px; color: var(--text2); line-height: 1.7; flex: 1; }
+    .feat-arrow { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--accent); }
+    .feat-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .feat-card.large .feat-demo { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+
+    /* DEMO SECTION */
+    .demo-wrap {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+    }
+    .demo-left { padding: 36px; border-right: 1px solid var(--border); }
+    .demo-right { padding: 36px; display: flex; flex-direction: column; }
+    .scenario-label { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .scenarios { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .scen-btn {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; color: var(--text2); font-size: 13px;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: left; transition: all 0.2s;
+    }
+    .scen-btn:hover, .scen-btn.active { background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.3); color: var(--text); }
+    textarea {
+      width: 100%; background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; color: var(--text);
+      font-family: 'DM Sans', sans-serif; font-size: 14px;
+      resize: none; height: 90px; outline: none; transition: border-color 0.2s; line-height: 1.6;
+    }
+    textarea:focus { border-color: rgba(245,166,35,0.4); }
+    textarea::placeholder { color: var(--text3); }
+    .input-row { display: flex; gap: 10px; margin-top: 10px; }
+    .mic-btn {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 18px; cursor: pointer; transition: all 0.2s;
+    }
+    .mic-btn:hover { border-color: rgba(255,80,80,0.3); background: rgba(255,80,80,0.08); }
+    .mic-btn.active { border-color: rgba(255,80,80,0.5); background: rgba(255,80,80,0.12); }
+    .send-btn {
+      flex: 1; background: var(--accent); color: #000; border: none;
+      border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 700;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.2s;
+    }
+    .send-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(245,166,35,0.3); }
+    .mic-status { font-family: 'Space Mono', monospace; font-size: 12px; color: #ff6b6b; margin-top: 8px; display: none; }
+    .chat-win { flex: 1; min-height: 280px; max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+    .chat-win::-webkit-scrollbar { width: 3px; }
+    .chat-win::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .chat-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 200px; color: var(--text3); text-align: center; gap: 10px; }
+    .welcome-ring {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid rgba(245,166,35,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; color: var(--accent);
+      animation: ringPulse 2s ease infinite;
+    }
+    @keyframes ringPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.2); }
+      50% { box-shadow: 0 0 0 12px rgba(245,166,35,0); }
+    }
+    .msg { padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.7; animation: msgIn 0.3s cubic-bezier(0.23,1,0.32,1) both; }
+    @keyframes msgIn { from{opacity:0;transform:translateY(10px) scale(0.98)} to{opacity:1;transform:none} }
+    .msg.user { background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.18); align-self: flex-end; max-width: 85%; border-bottom-right-radius: 3px; }
+    .msg.ai { background: var(--bg3); border: 1px solid var(--border); align-self: flex-start; max-width: 92%; border-bottom-left-radius: 3px; }
+    .msg-hdr { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent); margin-bottom: 6px; }
+    .load-bar { height: 2px; background: var(--bg3); border-radius: 2px; overflow: hidden; margin-top: 12px; display: none; }
+    .load-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0; }
+
+    /* HOW IT WORKS */
+    .steps-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .step-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: all 0.3s; }
+    .step-card:hover { transform: translateY(-5px); border-color: rgba(245,166,35,0.25); }
+    .step-n { font-family: 'Space Mono', monospace; font-size: 52px; font-weight: 700; color: rgba(245,166,35,0.15); line-height: 1; margin-bottom: 16px; }
+    .step-card h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+    .step-card p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+    /* IMPACT */
+    .impact-wrap {
+      background: linear-gradient(135deg, rgba(245,166,35,0.06), rgba(124,111,247,0.04));
+      border-top: 1px solid rgba(245,166,35,0.12); border-bottom: 1px solid rgba(245,166,35,0.12);
+    }
+    .impact-inner { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; }
+    .impact-item { text-align: center; }
+    .impact-big { font-family: 'Space Mono', monospace; font-size: 52px; font-weight: 700; color: var(--accent); display: block; line-height: 1; margin-bottom: 10px; }
+    .impact-label { font-size: 14px; color: var(--text2); }
+
+    /* TECH */
+    .tech-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 14px; }
+    .tech-chip { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 14px; text-align: center; transition: all 0.3s; }
+    .tech-chip:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-3px); }
+    .tech-chip .ti { font-size: 26px; margin-bottom: 8px; }
+    .tech-chip .tn { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+    .tech-chip .td { font-size: 11px; color: var(--text3); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 40px 48px; text-align: center; color: var(--text3); font-size: 14px; }
+    .footer-logo { font-family: 'Space Mono', monospace; font-size: 18px; color: var(--accent); margin-bottom: 8px; font-weight: 700; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.23,1,0.32,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media(max-width:900px) {
+      nav { padding: 14px 20px; }
+      .hero { padding: 100px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .section { padding: 60px 20px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feat-card.large { grid-column: span 1; grid-template-columns: 1fr; }
+      .demo-wrap { grid-template-columns: 1fr; }
+      .demo-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .steps-row { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2,1fr); }
+      .tech-grid { grid-template-columns: repeat(3,1fr); }
+      .impact-inner { padding: 60px 20px; }
+      .section-full { padding: 60px 20px; }
+      nav .nav-links .nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="page-transition" id="pageTransition"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">P</div>
+      <span class="logo-text">Public Ki Awaaz</span>
+    </a>
+    <div class="nav-links">
+      <a href="rights.html" class="nav-link" onclick="goTo(event,'rights.html')">Rights</a>
+      <a href="schemes.html" class="nav-link" onclick="goTo(event,'schemes.html')">Schemes</a>
+      <a href="complaint.html" class="nav-link" onclick="goTo(event,'complaint.html')">Complaint</a>
+      <a href="#demo" class="nav-cta">Demo Try Karo</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="hero-grid-lines"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge"><div class="live-dot"></div> Voice-First &middot; Hindi &middot; Free Forever</div>
+        <h1 class="hero-title">
+          <span class="accent">आपकी आवाज़</span> में,<br>
+          <span class="outline">आपका हक़</span> दिलाएं।
+        </h1>
+        <p class="hero-sub">India ke <strong>10 crore gig workers</strong> ko unke legal rights, government schemes aur document help milni chahiye — unki apni Hindi mein, bilkul free mein।</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">▶ Live Demo देखें</button>
+          <a href="rights.html" class="btn-ghost" onclick="goTo(event,'rights.html')">Rights Jaano →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">10Cr+</span><span class="stat-label">Gig Workers</span></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Govt Schemes</span></div>
+          <div style="width:1px;background:var(--border)"></div>
+          <div class="stat"><span class="stat-num">₹0</span><span class="stat-label">User Cost</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-3d">
+          <div class="phone-notch"></div>
+          <div class="phone-chat">
+            <div class="pchat u">🎙️ "Accident hua, company bol rahi hai meri galti hai, kya karun?"</div>
+            <div class="pchat a">
+              <strong>आपके Rights:</strong><br>
+              ✓ Section 163A ke under compensation milega<br>
+              ✓ Nearest Legal Aid: District Court →
+            </div>
+            <div class="pchat u">💰 "2 mahine salary nahi mili"</div>
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="section reveal">
+    <div class="label">FEATURES</div>
+    <h2 class="sec-title">Sab kuch ek jagah।</h2>
+    <div class="features-grid">
+      <a href="rights.html" class="feat-card" onclick="goTo(event,'rights.html')">
+        <div class="feat-icon">⚖️</div>
+        <h3>Know Your Rights</h3>
+        <p>Accident, salary, harassment — category chunno aur apne legal rights simple Hindi mein samjho। Motor Vehicles Act se labour law tak sab।</p>
+        <div class="feat-arrow">Explore Rights →</div>
+      </a>
+      <a href="schemes.html" class="feat-card" onclick="goTo(event,'schemes.html')">
+        <div class="feat-icon">🏛️</div>
+        <h3>Scheme Finder</h3>
+        <p>Apni details daalo — AI 500+ government schemes mein se sirf aapke liye eligible wali dhundh ke deta hai। E-Shram, PMJAY, SVANidhi aur bahut kuch।</p>
+        <div class="feat-arrow">Find Schemes →</div>
+      </a>
+      <a href="complaint.html" class="feat-card" onclick="goTo(event,'complaint.html')">
+        <div class="feat-icon">✍️</div>
+        <h3>Complaint Draft</h3>
+        <p>Situation batao — AI ready-made formal complaint letter banata hai Hindi mein। Seedha copy karo ya WhatsApp pe bhejo।</p>
+        <div class="feat-arrow">Draft Karo →</div>
+      </a>
+      <div class="feat-card" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">
+        <div class="feat-icon">🎙️</div>
+        <h3>Hindi AI Chat</h3>
+        <p>Kuch bhi pucho Hindi ya Hinglish mein — voice se ya type karke। Instant, accurate jawab। Legal, financial, ya govt scheme — sab।</p>
+        <div class="feat-arrow">Try Demo →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO -->
+  <div class="section reveal" id="demo">
+    <div class="label">LIVE DEMO</div>
+    <h2 class="sec-title">Khud try karo।</h2>
+    <div class="demo-wrap">
+      <div class="demo-left">
+        <div class="scenario-label">Scenario chuno</div>
+        <div class="scenarios">
+          <button class="scen-btn active" onclick="setScen(0,this)">🚗 Accident hua, rights kya hain?</button>
+          <button class="scen-btn" onclick="setScen(1,this)">💰 Salary nahi mili</button>
+          <button class="scen-btn" onclick="setScen(2,this)">🏛️ Kaunsi scheme milegi?</button>
+          <button class="scen-btn" onclick="setScen(3,this)">📋 Form explain karo</button>
+        </div>
+        <textarea id="userInput" placeholder="Hindi ya Hinglish mein likho ya bolo..."></textarea>
+        <div class="input-row">
+          <button class="mic-btn" onclick="toggleMic()" id="micBtn">🎙️</button>
+          <button class="send-btn" onclick="sendMsg()">भेजो →</button>
+        </div>
+        <div class="mic-status" id="micStatus">🔴 Sun raha hun... boliye</div>
+      </div>
+      <div class="demo-right">
+        <div class="chat-win" id="chatWin">
+          <div class="chat-welcome">
+            <div class="welcome-ring">◎</div>
+            <p style="font-size:14px">Namaste! Main Public Ki Awaaz hun।<br>Apni koi bhi samasya batao।</p>
+          </div>
+        </div>
+        <div class="load-bar" id="loadBar"><div class="load-fill" id="loadFill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <div class="section reveal">
+    <div class="label">HOW IT WORKS</div>
+    <h2 class="sec-title">3 steps, bas।</h2>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-n">01</div>
+        <h3>Bolo ya Likho</h3>
+        <p>Hindi, Hinglish — jo comfortable lage। Mic se bolo ya type karo। Koi form fill karne ki zaroorat nahi।</p>
+      </div>
+      <div class="step-card">
+        <div class="step-n">02</div>
+        <h3>AI Samjhta Hai</h3>
+        <p>AI aapki problem analyze karta hai — legal, financial, ya govt scheme — aur sabse relevant jawab dhundta hai।</p>
+      </div>
+      <div class="step-card">
+        <div class="step-n">03</div>
+        <h3>Action Lo</h3>
+        <p>Simple steps, helpline numbers, complaint draft, govt scheme link — sab Hindi mein, turant ready।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT -->
+  <div class="impact-wrap reveal">
+    <div class="impact-inner">
+      <div class="label">IMPACT</div>
+      <h2 class="sec-title" style="margin-bottom:60px">Sirf ek app nahi —<br>information sabke liye।</h2>
+      <div class="impact-grid">
+        <div class="impact-item"><span class="impact-big">10Cr+</span><span class="impact-label">Gig workers jo yeh deserve karte hain</span></div>
+        <div class="impact-item"><span class="impact-big">₹0</span><span class="impact-label">User ke liye cost। Hamesha।</span></div>
+        <div class="impact-item"><span class="impact-big">3+</span><span class="impact-label">Languages planned — Hindi, Bhojpuri, Marathi</span></div>
+        <div class="impact-item"><span class="impact-big">500+</span><span class="impact-label">Government schemes accessible</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH -->
+  <div class="section reveal">
+    <div class="label">TECH STACK</div>
+    <h2 class="sec-title">Kaise bana।</h2>
+    <div class="tech-grid">
+      <div class="tech-chip"><div class="ti">🌐</div><div class="tn">HTML/CSS/JS</div><div class="td">Frontend</div></div>
+      <div class="tech-chip"><div class="ti">✨</div><div class="tn">Claude API</div><div class="td">AI Core</div></div>
+      <div class="tech-chip"><div class="ti">🎙️</div><div class="tn">Web Speech</div><div class="td">Voice I/O</div></div>
+      <div class="tech-chip"><div class="ti">🐍</div><div class="tn">Python</div><div class="td">Backend (v2)</div></div>
+      <div class="tech-chip"><div class="ti">👁️</div><div class="tn">Tesseract</div><div class="td">OCR (v2)</div></div>
+      <div class="tech-chip"><div class="ti">🔥</div><div class="tn">Firebase</div><div class="td">Database (v2)</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">◎ Public Ki Awaaz</div>
+    <p>Hack on Titans · 2025</p>
+  </footer>
+
+  <script>
+    // CURSOR GLOW
+    document.addEventListener('mousemove', e => {
+      const g = document.getElementById('cursorGlow');
+      g.style.left = e.clientX + 'px';
+      g.style.top = e.clientY + 'px';
+    });
+
+    // PAGE TRANSITION
+    function goTo(e, url) {
+      e.preventDefault();
+      const t = document.getElementById('pageTransition');
+      t.style.background = 'var(--accent)';
+      t.style.animation = 'none';
+      t.style.transform = 'scaleY(0)';
+      t.style.transformOrigin = 'bottom';
+      setTimeout(() => {
+        t.style.transition = 'transform 0.4s cubic-bezier(0.77,0,0.18,1)';
+        t.style.transform = 'scaleY(1)';
+        setTimeout(() => { window.location.href = url; }, 400);
+      }, 10);
+    }
+
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .step-card, .feat-card, .tech-chip, .impact-item').forEach(el => observer.observe(el));
+
+    // SCENARIOS
+    const SCENS = [
+      "Mujhe accident hua hai, company bol rahi hai meri galti hai. Mujhe kya karna chahiye aur mere kya rights hain?",
+      "Pichhle 2 mahine se salary nahi mili. HR baat nahi kar raha. Kya karun?",
+      "Main delivery worker hun. Mujhe kaunsi government schemes milni chahiye?",
+      "Yeh insurance claim form samajh nahi aa raha. Hindi mein explain karo."
+    ];
+    function setScen(i, btn) {
+      document.querySelectorAll('.scen-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('userInput').value = SCENS[i];
+    }
+
+    // SPEECH
+    let recog = null, isListening = false;
+    function toggleMic() {
+      if (!recog) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { alert('Chrome browser use karo voice ke liye।'); return; }
+        recog = new SR(); recog.lang = 'hi-IN'; recog.continuous = false;
+        recog.onresult = e => { document.getElementById('userInput').value = e.results[0][0].transcript; stopMic(); };
+        recog.onerror = recog.onend = stopMic;
+      }
+      isListening ? stopMic() : startMic();
+    }
+    function startMic() { isListening = true; recog.start(); document.getElementById('micBtn').classList.add('active'); document.getElementById('micStatus').style.display = 'block'; }
+    function stopMic() { isListening = false; try{recog.stop()}catch(e){} document.getElementById('micBtn').classList.remove('active'); document.getElementById('micStatus').style.display = 'none'; }
+
+    // CHAT
+    const SYSTEM = `Tu "Public Ki Awaaz" ka AI assistant hai — India ke gig workers (delivery boys, auto drivers, daily wage workers) ka dost।
+Rules:
+- Hamesha Hindi ya Hinglish mein jawab de
+- Simple, clear — jaise dost samjha raha ho
+- Practical steps do — generic advice nahi
+- Relevant govt schemes zaroor mention karo agar applicable ho
+- Legal rights clearly batao
+- 150-200 words mein rakho
+- Emojis use karo readability ke liye`;
+
+    let history = [];
+
+    async function sendMsg() {
+      const inp = document.getElementById('userInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      addMsg(text, 'user');
+      history.push({ role: 'user', content: text });
+      showTyping();
+      startLoad();
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: SYSTEM, messages: history.slice(-6) })
+        });
+        const data = await res.json();
+        const reply = data.content?.[0]?.text || fallback(text);
+        removeTyping(); stopLoad();
+        addMsg(reply, 'ai');
+        history.push({ role: 'assistant', content: reply });
+      } catch(e) { removeTyping(); stopLoad(); addMsg(fallback(text), 'ai'); }
+    }
+
+    function addMsg(text, role) {
+      const win = document.getElementById('chatWin');
+      const w = win.querySelector('.chat-welcome');
+      if (w) w.remove();
+      const d = document.createElement('div');
+      d.className = `msg ${role}`;
+      if (role === 'ai') d.innerHTML = `<div class="msg-hdr">◎ Public Ki Awaaz</div>${fmt(text)}`;
+      else d.textContent = text;
+      win.appendChild(d);
+      win.scrollTop = win.scrollHeight;
+    }
+
+    function fmt(t) { return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>').replace(/✓/g,'<span style="color:var(--green)">✓</span>'); }
+
+    function showTyping() {
+      const win = document.getElementById('chatWin');
+      const d = document.createElement('div');
+      d.className = 'msg ai'; d.id = 'typing';
+      d.innerHTML = `<div class="msg-hdr">◎ Soch raha hun...</div><div style="display:flex;gap:5px;padding:2px 0">${'<span style="width:6px;height:6px;background:var(--text3);border-radius:50%;animation:tdot 1.2s infinite;display:block"></span>'.repeat(3)}</div>`;
+      win.appendChild(d); win.scrollTop = win.scrollHeight;
+    }
+    function removeTyping() { const t = document.getElementById('typing'); if(t) t.remove(); }
+
+    function startLoad() {
+      const bar = document.getElementById('loadBar');
+      const fill = document.getElementById('loadFill');
+      bar.style.display = 'block';
+      fill.style.transition = 'none'; fill.style.width = '0%';
+      setTimeout(() => { fill.style.transition = 'width 3s ease'; fill.style.width = '90%'; }, 10);
+    }
+    function stopLoad() {
+      const bar = document.getElementById('loadBar');
+      const fill = document.getElementById('loadFill');
+      fill.style.width = '100%';
+      setTimeout(() => { bar.style.display = 'none'; fill.style.width = '0%'; }, 300);
+    }
+
+    function fallback(q) {
+      const ql = q.toLowerCase();
+      if (ql.includes('accident') || ql.includes('chot')) return `⚖️ **Aapke Rights:**\n\n✓ Motor Vehicles Act Section 163A ke under compensation milna chahiye\n✓ Company aapko directly responsible nahi kar sakti\n✓ E-Shram card hai toh ₹2 lakh insurance claim karo\n\n**Turant karo:**\n→ FIR file karo nearest police station mein\n→ District Legal Aid Authority se FREE help lo\n\n📞 Legal Helpline: **15100**`;
+      if (ql.includes('salary') || ql.includes('paise')) return `💰 **Salary Rights:**\n\n✓ Payment of Wages Act ke under salary time pe milna compulsory hai\n✓ Labour Court mein complaint FREE hai\n\n→ Written complaint do employer ko\n→ shramsuvidha.gov.in pe online complaint karo\n\n📞 Labour Helpline: **1800-11-1363**`;
+      if (ql.includes('scheme') || ql.includes('yojana')) return `🏛️ **Top Schemes Aapke Liye:**\n\n✓ E-Shram Card — ₹2 lakh accident insurance FREE\n✓ PM SVANidhi — ₹10,000 loan bina guarantee\n✓ PMJAY — ₹5 lakh health insurance FREE\n✓ PMJJBY — ₹2 lakh life cover ₹436/year\n\n→ Register: **eshram.gov.in**`;
+      return `🙏 **Samjha aapki baat:**\n\n→ District Legal Aid Authority se FREE help milti hai\n→ myscheme.gov.in pe schemes check karo\n→ Zyada detail mein batao — specific help dunga\n\n📞 PM Helpline: **14434**`;
+    }
+
+    document.getElementById('userInput').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){e.preventDefault();sendMsg();} });
+
+    // Page load animation
+    document.body.style.opacity = '0';
+    window.addEventListener('load', () => {
+      document.body.style.transition = 'opacity 0.5s ease';
+      document.body.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Ki Awaaz — Know Your Rights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#060608;--bg2:#0e0e12;--bg3:#16161c;--accent:#f5a623;--green:#4ade80;--text:#f0ede8;--text2:#888;--text3:#444;--border:rgba(255,255,255,0.07);--radius:18px}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;opacity:0;transition:opacity 0.4s ease}
+    .noise{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:0.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+    .page-transition{position:fixed;inset:0;z-index:9999;background:var(--accent);transform:scaleY(0);transform-origin:top;pointer-events:none}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(6,6,8,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;font-family:'Space Mono',monospace}
+    .logo-text{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--text)}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-link{color:var(--text2);font-size:14px;text-decoration:none;padding:8px 16px;border-radius:100px;transition:all 0.2s;border:1px solid transparent}
+    .nav-link:hover{color:var(--text);border-color:var(--border);background:var(--bg2)}
+    .nav-cta{background:var(--accent);color:#000;font-weight:700;padding:8px 20px;border-radius:100px;font-size:14px;text-decoration:none;transition:all 0.2s}
+    .wrap{max-width:1000px;margin:0 auto;padding:120px 48px 80px}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--text3);font-size:14px;font-family:'Space Mono',monospace;text-decoration:none;margin-bottom:32px;transition:color 0.2s;background:none;border:none;cursor:pointer}
+    .back-btn:hover{color:var(--accent)}
+    .label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+    h2{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(32px,4vw,52px);line-height:1.2;margin-bottom:14px}
+    .sub{color:var(--text2);font-size:16px;margin-bottom:40px}
+    .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+    .cat-btn{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;cursor:pointer;text-align:left;transition:all 0.3s cubic-bezier(0.23,1,0.32,1);color:var(--text)}
+    .cat-btn:hover,.cat-btn.active{border-color:rgba(245,166,35,0.4);background:rgba(245,166,35,0.06);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+    .cat-icon{font-size:28px;margin-bottom:10px}
+    .cat-title{font-size:16px;font-weight:600;margin-bottom:4px}
+    .cat-sub{font-size:12px;color:var(--text3)}
+    .panel{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:40px;display:none;animation:fadeUp 0.4s cubic-bezier(0.23,1,0.32,1) both}
+    .panel.show{display:block}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .panel-hdr{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+    .panel-icon{font-size:44px}
+    .panel-title{font-size:24px;font-weight:600}
+    .right-item{border-left:3px solid rgba(245,166,35,0.35);padding:16px 20px;margin-bottom:14px;border-radius:0 12px 12px 0;background:rgba(255,255,255,0.02);transition:all 0.2s}
+    .right-item:hover{background:rgba(245,166,35,0.04);border-left-color:var(--accent)}
+    .right-item h4{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--accent)}
+    .right-item p{font-size:13px;color:var(--text2);line-height:1.7}
+    .steps-title{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin:28px 0 14px}
+    .step-row{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start}
+    .step-n{width:26px;height:26px;background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);flex-shrink:0;margin-top:2px}
+    .step-t{font-size:14px;color:var(--text2);line-height:1.6;padding-top:2px}
+    .helpline{background:rgba(74,222,128,0.06);border:1px solid rgba(74,222,128,0.15);border-radius:14px;padding:20px 24px;margin-top:24px}
+    .hl-label{font-size:12px;font-family:'Space Mono',monospace;color:var(--green);margin-bottom:6px}
+    .hl-num{font-size:24px;font-weight:700;color:var(--green);font-family:'Space Mono',monospace}
+    footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;color:var(--text3);font-size:14px;margin-top:40px}
+    .footer-logo{font-family:'Space Mono',monospace;font-size:16px;color:var(--accent);margin-bottom:6px;font-weight:700}
+    @media(max-width:700px){.cat-grid{grid-template-columns:1fr 1fr}.wrap{padding:100px 20px 60px}nav{padding:14px 20px}.nav-link{display:none}}
+  </style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="page-transition" id="pt"></div>
+<nav>
+  <a href="index.html" class="logo" onclick="goTo(event,'index.html')">
+    <div class="logo-icon">P</div>
+    <span class="logo-text">Public Ki Awaaz</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link" onclick="goTo(event,'index.html')">Home</a>
+    <a href="schemes.html" class="nav-link" onclick="goTo(event,'schemes.html')">Schemes</a>
+    <a href="complaint.html" class="nav-cta" onclick="goTo(event,'complaint.html')">Complaint Draft</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <button class="back-btn" onclick="goTo(event,'index.html')">← Wapas jao</button>
+  <div class="label">LEGAL RIGHTS</div>
+  <h2>Apna haq jaano।</h2>
+  <p class="sub">Category chuno — apne rights Hindi mein samjho।</p>
+
+  <div class="cat-grid">
+    <button class="cat-btn" onclick="show('accident',this)"><div class="cat-icon">🚗</div><div class="cat-title">Accident & Injury</div><div class="cat-sub">Road accident, kaam par chot</div></button>
+    <button class="cat-btn" onclick="show('salary',this)"><div class="cat-icon">💰</div><div class="cat-title">Salary & Payment</div><div class="cat-sub">Ruke hue paise, cheating</div></button>
+    <button class="cat-btn" onclick="show('harassment',this)"><div class="cat-icon">🛡️</div><div class="cat-title">Harassment</div><div class="cat-sub">Workplace mein galat behaviour</div></button>
+    <button class="cat-btn" onclick="show('termination',this)"><div class="cat-icon">📄</div><div class="cat-title">Job Loss</div><div class="cat-sub">Galat tarike se nikaala gaya</div></button>
+    <button class="cat-btn" onclick="show('consumer',this)"><div class="cat-icon">🛒</div><div class="cat-title">Consumer Rights</div><div class="cat-sub">Product defect, cheating</div></button>
+    <button class="cat-btn" onclick="show('housing',this)"><div class="cat-icon">🏠</div><div class="cat-title">Housing & Rent</div><div class="cat-sub">Makaan malik ki problems</div></button>
+  </div>
+
+  <div class="panel" id="panel"></div>
+</div>
+
+<footer><div class="footer-logo">◎ Public Ki Awaaz</div><p>Hack on Titans · 2025</p></footer>
+
+<script>
+function goTo(e,url){e.preventDefault();const t=document.getElementById('pt');t.style.transition='transform 0.4s cubic-bezier(0.77,0,0.18,1)';t.style.transformOrigin='bottom';t.style.transform='scaleY(1)';setTimeout(()=>window.location.href=url,400)}
+window.addEventListener('load',()=>{document.body.style.opacity='1'});
+
+const D={
+  accident:{icon:'🚗',title:'Accident & Injury Rights',rights:[{h:'Compensation — Motor Vehicles Act',p:'Section 163A ke under no-fault compensation milta hai। Company directly aapko responsible nahi kar sakti bina investigation ke।'},{h:'E-Shram Insurance',p:'E-Shram card hai toh ₹2 lakh ka accident insurance automatically cover hota hai — bilkul free।'},{h:'Kaam par chot — Workmen Compensation Act',p:'Kaam karte waqt chot lagi hai toh employer ko medical expenses aur compensation dena compulsory hai।'}],steps:['Turant FIR file karo nearest police station mein','Medical report aur bills saath rakho — sab evidence hai','E-Shram insurance claim karo: eshram.gov.in','District Legal Aid Authority se FREE legal help lo'],hl:'15100',hll:'National Legal Aid Helpline'},
+  salary:{icon:'💰',title:'Salary & Payment Rights',rights:[{h:'Payment of Wages Act',p:'Salary time pe milna legal right hai। Monthly workers ke liye 7th tak payment compulsory hai। Delay pe employer penalty ke liye liable hai।'},{h:'Minimum Wages Act',p:'Har state mein minimum wage fixed hai। Usse kam dena illegal hai। UP mein unskilled workers ke liye ₹10,000+ minimum hai।'},{h:'Gig Worker Rights',p:'Zomato/Swiggy/Amazon pe ho toh company bina reason bataye arbitrarily deactivate nahi kar sakti। Code of Social Security 2020 apply hota hai।'}],steps:['Written complaint do employer ko — WhatsApp bhi valid proof hai','shramsuvidha.gov.in pe online complaint karo','Magistrate court mein application file karo — fee nahi lagti','Labour Commissioner office pe personally jao'],hl:'1800-11-1363',hll:'Labour Helpline (Free)'},
+  harassment:{icon:'🛡️',title:'Harassment & Abuse Rights',rights:[{h:'POSH Act',p:'10+ employees wali company mein Internal Complaints Committee hona compulsory hai। Sexual harassment complaint 3 mahine mein karni hoti hai।'},{h:'Physical/Mental Harassment',p:'Gaali-galoch, dhamki, ya physical abuse karna IPC Section 351 aur 506 ke under criminal offense hai। FIR ho sakti hai।'},{h:'Retaliation Protection',p:'Complaint karne ke baad company fire nahi kar sakti ya punitive transfer nahi kar sakti — yeh illegal hai।'}],steps:['Incident ka date, time, witnesses note karo','Internal Complaints Committee mein written complaint do','ICC na ho toh Local Complaints Committee mein jao','Police complaint ya FIR file karo agar physical abuse hua'],hl:'181',hll:'Women/Harassment Helpline'},
+  termination:{icon:'📄',title:'Job Loss & Termination Rights',rights:[{h:'Industrial Disputes Act',p:'1 saal se zyada kaam karne wale workers ko terminate karne se pehle 1 mahine ka notice ya notice pay compulsory hai।'},{h:'Gratuity Rights',p:'5 saal se zyada kaam karne par gratuity milni chahiye। Formula: Last salary × 15/26 × years of service।'},{h:'Wrongful Termination',p:'Bina reason ya caste/religion/gender ke basis pe terminate karna illegal hai। Labour Court mein reinstatement demand ho sakti hai।'}],steps:['Termination letter likhit mein maango','Service record, salary slips, appointment letter collect karo','Labour Court mein wrongful termination complaint file karo','45 din ke andar complaint karni hoti hai'],hl:'1800-11-1363',hll:'Labour Helpline (Free)'},
+  consumer:{icon:'🛒',title:'Consumer Rights',rights:[{h:'Consumer Protection Act 2019',p:'Defective product ya poor service ke liye complaint kar sakte ho। ₹1 crore tak ke cases district consumer forum mein FREE mein file hote hain।'},{h:'E-Commerce Rights',p:'Online shopping mein misleading ad, delivery na aana, ya wrong product — sab pe complaint ho sakti hai। Return/refund company ki obligation hai।'},{h:'Unfair Trade Practices',p:'MRP se zyada price lena, duplicate product, ya false advertising — yeh sab complaint grounds hain।'}],steps:['Pehle company ko written complaint do','Consumer Helpline pe call karo: 1800-11-4000','edaakhil.nic.in pe online complaint file karo','District Consumer Forum mein jao — ₹5 lakh tak free'],hl:'1800-11-4000',hll:'National Consumer Helpline (Free)'},
+  housing:{icon:'🏠',title:'Housing & Rent Rights',rights:[{h:'Rent Control Act',p:'Makaan malik agreement ke bina nahi nikal sakta। Proper 30 din ka written notice dena compulsory hai।'},{h:'Security Deposit',p:'Makaan khaali karne par security deposit 30 din mein wapas milni chahiye। Deduction ke liye receipt chahiye।'},{h:'Basic Amenities',p:'Pani, bijli, sanitation provide karna makaan malik ki responsibility hai — rok nahi sakta forcefully।'}],steps:['Makaan malik ko written notice do apni complaint ke baare mein','Rent receipts aur agreement copies safe rakhna','Rent Controller office mein complaint file karo','District Court mein eviction stay le sakte ho'],hl:'14434',hll:'PM Helpline'}
+};
+
+function show(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d=D[cat], p=document.getElementById('panel');
+  p.innerHTML=`
+    <div class="panel-hdr"><div class="panel-icon">${d.icon}</div><div><div class="label" style="margin-bottom:4px">YOUR RIGHTS</div><div class="panel-title">${d.title}</div></div></div>
+    ${d.rights.map(r=>`<div class="right-item"><h4>${r.h}</h4><p>${r.p}</p></div>`).join('')}
+    <div class="steps-title">TURANT KYA KARO</div>
+    ${d.steps.map((s,i)=>`<div class="step-row"><div class="step-n">${String(i+1).padStart(2,'0')}</div><div class="step-t">${s}</div></div>`).join('')}
+    <div class="helpline"><div class="hl-label">📞 HELPLINE — FREE CALL</div><div class="hl-num">${d.hl}</div><div style="font-size:13px;color:rgba(74,222,128,0.6);margin-top:4px">${d.hll}</div></div>
+  `;
+  p.classList.add('show');
+  setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+</script>
+</body>
+</html>

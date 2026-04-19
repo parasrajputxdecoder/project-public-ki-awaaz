@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Ki Awaaz — Complaint Draft</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#060608;--bg2:#0e0e12;--bg3:#16161c;--accent:#f5a623;--green:#4ade80;--text:#f0ede8;--text2:#888;--text3:#444;--border:rgba(255,255,255,0.07);--radius:18px}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;opacity:0;transition:opacity 0.4s ease}
+    .noise{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:0.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+    .page-transition{position:fixed;inset:0;z-index:9999;background:var(--accent);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(6,6,8,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#000;font-family:'Space Mono',monospace}
+    .logo-text{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--text)}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-link{color:var(--text2);font-size:14px;text-decoration:none;padding:8px 16px;border-radius:100px;transition:all 0.2s;border:1px solid transparent}
+    .nav-link:hover{color:var(--text);border-color:var(--border);background:var(--bg2)}
+    .nav-cta{background:var(--accent);color:#000;font-weight:700;padding:8px 20px;border-radius:100px;font-size:14px;text-decoration:none}
+    .wrap{max-width:1100px;margin:0 auto;padding:120px 48px 80px}
+    .back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--text3);font-size:14px;font-family:'Space Mono',monospace;text-decoration:none;margin-bottom:32px;transition:color 0.2s;background:none;border:none;cursor:pointer}
+    .back-btn:hover{color:var(--accent)}
+    .label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+    h2{font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(32px,4vw,52px);line-height:1.2;margin-bottom:12px}
+    .sub{color:var(--text2);font-size:16px;margin-bottom:36px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:36px}
+    .card-title{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+    .fg{margin-bottom:18px}
+    .fl{display:block;font-size:11px;font-family:'Space Mono',monospace;color:var(--text3);letter-spacing:1.5px;margin-bottom:8px;text-transform:uppercase}
+    input,select,textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;appearance:none}
+    input:focus,select:focus,textarea:focus{border-color:rgba(245,166,35,0.4)}
+    textarea{resize:none;height:90px;line-height:1.6}
+    textarea::placeholder,input::placeholder{color:var(--text3)}
+    .gen-btn{width:100%;background:var(--accent);color:#000;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:4px}
+    .gen-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,166,35,0.3)}
+    .out-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:36px;position:sticky;top:100px;display:flex;flex-direction:column;gap:16px}
+    .placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px;color:var(--text3);text-align:center;gap:10px}
+    .out-text{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:22px;font-size:13px;line-height:1.9;white-space:pre-wrap;min-height:280px;display:none;animation:fu 0.3s ease both}
+    @keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .out-actions{display:flex;gap:10px;display:none}
+    .copy-btn{flex:1;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s}
+    .copy-btn:hover{border-color:rgba(255,255,255,0.2)}
+    .wa-btn{flex:1;background:#25D366;color:#fff;border:none;border-radius:10px;padding:12px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s}
+    .wa-btn:hover{opacity:0.85}
+    .spin-wrap{text-align:center;padding:40px;display:none}
+    .spin{width:28px;height:28px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    footer{border-top:1px solid var(--border);padding:32px 48px;text-align:center;color:var(--text3);font-size:14px;margin-top:20px}
+    .footer-logo{font-family:'Space Mono',monospace;font-size:16px;color:var(--accent);margin-bottom:6px;font-weight:700}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.out-card{position:static}.wrap{padding:100px 20px 60px}nav{padding:14px 20px}.nav-link{display:none}}
+  </style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="page-transition" id="pt"></div>
+<nav>
+  <a href="index.html" class="logo" onclick="goTo(event,'index.html')">
+    <div class="logo-icon">P</div><span class="logo-text">Public Ki Awaaz</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link" onclick="goTo(event,'index.html')">Home</a>
+    <a href="rights.html" class="nav-link" onclick="goTo(event,'rights.html')">Rights</a>
+    <a href="schemes.html" class="nav-link" onclick="goTo(event,'schemes.html')">Schemes</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <button class="back-btn" onclick="goTo(event,'index.html')">← Wapas jao</button>
+  <div class="label">AI COMPLAINT WRITER</div>
+  <h2>Complaint AI se likhwao।</h2>
+  <p class="sub">Situation batao — formal letter ready। Copy karo ya WhatsApp pe bhejo।</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title">Aapki Details</div>
+      <div class="fg"><label class="fl">Complaint kahan bhejni hai?</label>
+        <select id="to"><option value="">Select karo...</option><option value="employer">Employer / Company</option><option value="labour">Labour Department</option><option value="police">Police Station</option><option value="consumer">Consumer Forum</option><option value="platform">Gig Platform</option><option value="court">Court / Magistrate</option></select></div>
+      <div class="fg"><label class="fl">Aapka naam</label><input id="name" type="text" placeholder="Poora naam..."></div>
+      <div class="fg"><label class="fl">Kiske khilaf complaint?</label><input id="against" type="text" placeholder="Company / vyakti ka naam..."></div>
+      <div class="fg"><label class="fl">Samasya kya hai?</label><textarea id="problem" placeholder="Jaise: 3 mahine se salary nahi mili, HR baat nahi karta..."></textarea></div>
+      <div class="fg"><label class="fl">Kab se ho raha hai?</label><input id="since" type="text" placeholder="Jaise: January 2025 se..."></div>
+      <div class="fg"><label class="fl">Aur kuch important?</label><textarea id="extra" placeholder="Witnesses, previous complaints..." style="height:70px"></textarea></div>
+      <button class="gen-btn" onclick="generate()">✍️ Complaint Draft Karo</button>
+    </div>
+
+    <div class="out-card">
+      <div class="card-title">Draft Output</div>
+      <div class="placeholder" id="ph"><span style="font-size:40px">📄</span><p>Details bharo aur generate karo।</p></div>
+      <div class="spin-wrap" id="sw"><div class="spin"></div><p style="color:var(--text3);font-size:13px">Draft ban raha hai...</p></div>
+      <div class="out-text" id="ot"></div>
+      <div class="out-actions" id="oa">
+        <button class="copy-btn" onclick="copy()">📋 Copy karo</button>
+        <button class="wa-btn" onclick="wa()">📲 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="footer-logo">◎ Public Ki Awaaz</div><p>Hack on Titans · 2025</p></footer>
+
+<script>
+function goTo(e,url){e.preventDefault();const t=document.getElementById('pt');t.style.transition='transform 0.4s cubic-bezier(0.77,0,0.18,1)';t.style.transform='scaleY(1)';setTimeout(()=>window.location.href=url,400)}
+window.addEventListener('load',()=>document.body.style.opacity='1');
+
+async function generate(){
+  const to=document.getElementById('to').value,name=document.getElementById('name').value,against=document.getElementById('against').value,problem=document.getElementById('problem').value,since=document.getElementById('since').value,extra=document.getElementById('extra').value;
+  if(!to||!name||!problem){alert('Naam, complaint type aur samasya zaroor likho!');return}
+  document.getElementById('ph').style.display='none';
+  document.getElementById('ot').style.display='none';
+  document.getElementById('oa').style.display='none';
+  document.getElementById('sw').style.display='block';
+  const prompt=`Formal complaint letter draft karo Hindi mein।\nBhejne wala: ${name}\nKahan: ${to}\nKhilaf: ${against}\nSamasya: ${problem}\nKab se: ${since}\nExtra: ${extra}\n\nFormat: Date, To, Subject, Body, Signature। Simple aur legally sound Hindi।`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:'Tu complaint letter writer hai। Formal, effective Hindi letters likhta hai jo court aur govt offices mein kaam aaye।',messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    showDraft(data.content?.[0]?.text||fallback(name,against,problem,to));
+  }catch(e){showDraft(fallback(name,against,problem,to))}
+}
+
+function showDraft(text){
+  document.getElementById('sw').style.display='none';
+  const ot=document.getElementById('ot');ot.style.display='block';ot.textContent=text;
+  const oa=document.getElementById('oa');oa.style.display='flex';
+}
+
+function copy(){
+  navigator.clipboard.writeText(document.getElementById('ot').textContent).then(()=>{
+    const b=document.querySelector('.copy-btn');b.textContent='✅ Copy ho gaya!';setTimeout(()=>b.textContent='📋 Copy karo',2000);
+  });
+}
+function wa(){window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('ot').textContent)}`,'_blank')}
+
+function fallback(name,against,problem,to){
+  const d=new Date().toLocaleDateString('hi-IN');
+  return`दिनांक: ${d}\n\nसेवा में,\n${to==='labour'?'श्रम आयुक्त महोदय':to==='police'?'थाना प्रभारी महोदय':'संबंधित अधिकारी महोदय'}\n\nविषय: ${against||'संबंधित पक्ष'} के विरुद्ध शिकायत।\n\nमहोदय,\n\nमैं ${name}, आपको सूचित करना चाहता/चाहती हूँ कि ${against||'उक्त पक्ष'} द्वारा मेरे साथ निम्नलिखित अन्याय किया जा रहा है:\n\n${problem}\n\nयह समस्या मेरे लिए अत्यंत कठिनाई का कारण बन रही है। अतः आपसे निवेदन है कि इस मामले में शीघ्र उचित कार्रवाई की जाए।\n\nआपका/आपकी,\n${name}\nदिनांक: ${d}`;
+}
+</script>
+</body>
+</html>
